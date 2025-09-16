@@ -10,12 +10,14 @@ import {
   type SubNavLinkProps as PrimerSubNavLinkProps,
   ToggleSwitch as PrimerToggleSwitch,
   type ToggleSwitchProps as PrimerToggleSwitchProps,
+  Tooltip as PrimerTooltip,
+  type TooltipProps as PrimerTooltipProps,
   type SegmentedControlProps as PrimerSegmentedControlProps,
   SegmentedControl as PrimerSegmentedControl,
   type SegmentedControlButtonProps as PrimerSegmentedControlButtonProps,
   type SegmentedControlIconButtonProps as PrimerSegmentedControlIconButtonProps,
 } from '@primer/react'
-import React, {forwardRef, type PropsWithChildren} from 'react'
+import React, {forwardRef, type ForwardRefExoticComponent, type PropsWithChildren, type RefAttributes} from 'react'
 import type {
   BackgroundProps,
   BorderProps,
@@ -90,7 +92,16 @@ const ToggleSwitch = forwardRef<HTMLButtonElement, ToggleSwitchProps>(function T
   return <Box as={PrimerToggleSwitch} ref={ref} {...props} />
 })
 
-export {SegmentedControl, StateLabel, SubNav, ToggleSwitch}
+type TooltipProps = PrimerTooltipProps & SxProp
+
+const Tooltip: ForwardRefExoticComponent<TooltipProps & RefAttributes<HTMLDivElement>> = forwardRef<
+  HTMLDivElement,
+  TooltipProps
+>(function Tooltip(props, ref) {
+  return <Box as={PrimerTooltip} ref={ref} {...props} />
+})
+
+export {SegmentedControl, StateLabel, SubNav, ToggleSwitch, Tooltip}
 
 export {
   ActionList,
@@ -127,7 +138,6 @@ export {
   TextInput,
   Timeline,
   Token,
-  Tooltip,
   Truncate,
   UnderlineNav,
 
