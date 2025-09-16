@@ -117,7 +117,6 @@ export {
   Overlay,
   PageHeader,
   PageLayout,
-  ProgressBar,
   RadioGroup,
   RelativeTime,
   Select,
