@@ -15,7 +15,7 @@ import {
   type SegmentedControlButtonProps as PrimerSegmentedControlButtonProps,
   type SegmentedControlIconButtonProps as PrimerSegmentedControlIconButtonProps,
 } from '@primer/react'
-import React, {forwardRef, type PropsWithChildren} from 'react'
+import {forwardRef, type PropsWithChildren} from 'react'
 import type {
   BackgroundProps,
   BorderProps,
@@ -90,6 +90,7 @@ const ToggleSwitch = forwardRef<HTMLButtonElement, ToggleSwitchProps>(function T
   return <Box as={PrimerToggleSwitch} ref={ref} {...props} />
 })
 
+export {Header, type HeaderProps} from './components/Header'
 export {SegmentedControl, StateLabel, SubNav, ToggleSwitch}
 
 export {
@@ -107,7 +108,6 @@ export {
   Dialog,
   Flash,
   FormControl,
-  Header,
   Heading,
   IconButton,
   Label,
