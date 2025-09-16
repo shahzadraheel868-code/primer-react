@@ -6,6 +6,8 @@ import {
   StateLabel as PrimerStateLabel,
   type StateLabelProps as PrimerStateLabelProps,
   SubNav as PrimerSubNav,
+  type RelativeTimeProps as PrimerRelativeTimeProps,
+  RelativeTime as PrimerRelativeTime,
   type SubNavProps as PrimerSubNavProps,
   type SubNavLinkProps as PrimerSubNavLinkProps,
   ToggleSwitch as PrimerToggleSwitch,
@@ -40,6 +42,13 @@ type StyledProps = SxProp &
   BorderProps &
   PositionProps &
   ShadowProps
+
+type RelativeTimeProps = PrimerRelativeTimeProps & SxProp
+
+function RelativeTime(props: RelativeTimeProps) {
+  // @ts-expect-error the types for Box are not correctly inferred here
+  return <Box as={PrimerRelativeTime} {...props} />
+}
 
 type SegmentedControlProps = PropsWithChildren<PrimerSegmentedControlProps> & SxProp
 type SegmentedControlButtonProps = PropsWithChildren<PrimerSegmentedControlButtonProps> & SxProp
@@ -90,7 +99,7 @@ const ToggleSwitch = forwardRef<HTMLButtonElement, ToggleSwitchProps>(function T
   return <Box as={PrimerToggleSwitch} ref={ref} {...props} />
 })
 
-export {SegmentedControl, StateLabel, SubNav, ToggleSwitch}
+export {RelativeTime, SegmentedControl, StateLabel, SubNav, ToggleSwitch}
 
 export {
   ActionList,
@@ -119,7 +128,6 @@ export {
   PageLayout,
   ProgressBar,
   RadioGroup,
-  RelativeTime,
   Select,
   Spinner,
   Text,
