@@ -2,6 +2,8 @@ import {
   type BetterSystemStyleObject,
   Box,
   type BoxProps,
+  type LabelProps as PrimerLabelProps,
+  Label as PrimerLabel,
   type SxProp,
   StateLabel as PrimerStateLabel,
   type StateLabelProps as PrimerStateLabelProps,
@@ -28,6 +30,7 @@ import type {
   SpaceProps,
   TypographyProps,
 } from 'styled-system'
+import type {ForwardRefComponent} from './polymorphic'
 
 type StyledProps = SxProp &
   SpaceProps &
@@ -40,6 +43,12 @@ type StyledProps = SxProp &
   BorderProps &
   PositionProps &
   ShadowProps
+
+type LabelProps = PrimerLabelProps & SxProp
+
+const Label = forwardRef(function Label(props, ref) {
+  return <Box as={PrimerLabel} ref={ref} {...props} />
+}) as ForwardRefComponent<'span', LabelProps>
 
 type SegmentedControlProps = PropsWithChildren<PrimerSegmentedControlProps> & SxProp
 type SegmentedControlButtonProps = PropsWithChildren<PrimerSegmentedControlButtonProps> & SxProp
@@ -90,7 +99,7 @@ const ToggleSwitch = forwardRef<HTMLButtonElement, ToggleSwitchProps>(function T
   return <Box as={PrimerToggleSwitch} ref={ref} {...props} />
 })
 
-export {SegmentedControl, StateLabel, SubNav, ToggleSwitch}
+export {Label, SegmentedControl, StateLabel, SubNav, ToggleSwitch}
 
 export {
   ActionList,
@@ -110,7 +119,6 @@ export {
   Header,
   Heading,
   IconButton,
-  Label,
   Link,
   LinkButton,
   NavList,
