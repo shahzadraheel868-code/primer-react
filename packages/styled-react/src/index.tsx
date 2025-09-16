@@ -14,8 +14,11 @@ import {
   SegmentedControl as PrimerSegmentedControl,
   type SegmentedControlButtonProps as PrimerSegmentedControlButtonProps,
   type SegmentedControlIconButtonProps as PrimerSegmentedControlIconButtonProps,
+  type TokenProps as PrimerTokenProps,
+  Token as PrimerToken,
 } from '@primer/react'
 import React, {forwardRef, type PropsWithChildren} from 'react'
+import type {ForwardRefComponent} from './polymorphic'
 import type {
   BackgroundProps,
   BorderProps,
@@ -90,7 +93,15 @@ const ToggleSwitch = forwardRef<HTMLButtonElement, ToggleSwitchProps>(function T
   return <Box as={PrimerToggleSwitch} ref={ref} {...props} />
 })
 
-export {SegmentedControl, StateLabel, SubNav, ToggleSwitch}
+type TokenProps = PrimerTokenProps & SxProp
+
+const Token = forwardRef<HTMLElement, TokenProps>(function Token(props, ref) {
+  // @ts-expect-error the polymorphic component type is not inferred
+  // correctly
+  return <Box as={PrimerToken} ref={ref} {...props} />
+}) as ForwardRefComponent<'a' | 'button' | 'span', TokenProps>
+
+export {SegmentedControl, StateLabel, SubNav, ToggleSwitch, Token, type TokenProps}
 
 export {
   ActionList,
@@ -126,7 +137,6 @@ export {
   Textarea,
   TextInput,
   Timeline,
-  Token,
   Tooltip,
   Truncate,
   UnderlineNav,
