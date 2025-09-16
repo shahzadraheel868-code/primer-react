@@ -97,7 +97,6 @@ export {
   ActionMenu,
   Autocomplete,
   Avatar,
-  Breadcrumbs,
   Button,
   Checkbox,
   CheckboxGroup,
