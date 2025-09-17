@@ -3,6 +3,8 @@ import {
   Box,
   type BoxProps,
   type SxProp,
+  CircleBadge as PrimerCircleBadge,
+  type CircleBadgeProps as PrimerCircleBadgeProps,
   StateLabel as PrimerStateLabel,
   type StateLabelProps as PrimerStateLabelProps,
   SubNav as PrimerSubNav,
@@ -62,6 +64,12 @@ const SegmentedControl = Object.assign(SegmentedControlImpl, {
   IconButton: SegmentedControlIconButton,
 })
 
+type CircleBadgeProps = PrimerCircleBadgeProps & SxProp
+
+function CircleBadge(props: CircleBadgeProps) {
+  return <Box as={PrimerCircleBadge} {...props} />
+}
+
 type StateLabelProps = PrimerStateLabelProps & SxProp
 
 const StateLabel = forwardRef<HTMLSpanElement, StateLabelProps>(function StateLabel(props, ref) {
@@ -90,7 +98,18 @@ const ToggleSwitch = forwardRef<HTMLButtonElement, ToggleSwitchProps>(function T
   return <Box as={PrimerToggleSwitch} ref={ref} {...props} />
 })
 
-export {SegmentedControl, StateLabel, SubNav, ToggleSwitch}
+
+type TextareaProps = PropsWithChildren<PrimerTextareaProps> & SxProp
+
+// Type annotation needed because TextInput uses `FormValidationStatus` internal type
+const Textarea: React.ForwardRefExoticComponent<TextareaProps & React.RefAttributes<HTMLTextAreaElement>> = forwardRef<
+  HTMLTextAreaElement,
+  TextareaProps
+>(function Textarea(props, ref) {
+  return <Box as={PrimerTextarea} ref={ref} {...props} />
+})
+
+export {Autocomplete, CircleBadge, SegmentedControl, Select, StateLabel, SubNav, TextInput, Textarea, ToggleSwitch}
 
 export {
   ActionList,
@@ -101,7 +120,6 @@ export {
   Button,
   Checkbox,
   CheckboxGroup,
-  CircleBadge,
   CounterLabel,
   Details,
   Dialog,
