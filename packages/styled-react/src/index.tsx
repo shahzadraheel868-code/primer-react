@@ -90,6 +90,7 @@ const ToggleSwitch = forwardRef<HTMLButtonElement, ToggleSwitchProps>(function T
   return <Box as={PrimerToggleSwitch} ref={ref} {...props} />
 })
 
+export {Flash} from './components/Flash'
 export {SegmentedControl, StateLabel, SubNav, ToggleSwitch}
 
 export {
@@ -105,7 +106,6 @@ export {
   CounterLabel,
   Details,
   Dialog,
-  Flash,
   FormControl,
   Header,
   Heading,
