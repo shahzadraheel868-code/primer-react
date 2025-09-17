@@ -14,6 +14,8 @@ import {
   SegmentedControl as PrimerSegmentedControl,
   type SegmentedControlButtonProps as PrimerSegmentedControlButtonProps,
   type SegmentedControlIconButtonProps as PrimerSegmentedControlIconButtonProps,
+  LinkButton as PrimerLinkButton,
+  type LinkButtonProps as PrimerLinkButtonProps,
 } from '@primer/react'
 import React, {forwardRef, type PropsWithChildren} from 'react'
 import type {
@@ -89,8 +91,14 @@ type ToggleSwitchProps = PrimerToggleSwitchProps & Omit<StyledProps, keyof Prime
 const ToggleSwitch = forwardRef<HTMLButtonElement, ToggleSwitchProps>(function ToggleSwitch(props, ref) {
   return <Box as={PrimerToggleSwitch} ref={ref} {...props} />
 })
+P
+type LinkButtonProps = PrimerLinkButtonProps & SxProp
 
-export {SegmentedControl, StateLabel, SubNav, ToggleSwitch}
+const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(function LinkButton(props, ref) {
+  return <Box as={PrimerLinkButton} ref={ref} {...props} />
+})
+
+export {LinkButton, SegmentedControl, StateLabel, SubNav, ToggleSwitch}
 
 export {
   ActionList,
@@ -112,7 +120,6 @@ export {
   IconButton,
   Label,
   Link,
-  LinkButton,
   NavList,
   Overlay,
   PageHeader,
