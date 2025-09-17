@@ -90,13 +90,13 @@ const ToggleSwitch = forwardRef<HTMLButtonElement, ToggleSwitchProps>(function T
   return <Box as={PrimerToggleSwitch} ref={ref} {...props} />
 })
 
+export {Avatar, type AvatarProps} from './components/Avatar'
 export {SegmentedControl, StateLabel, SubNav, ToggleSwitch}
 
 export {
   ActionList,
   ActionMenu,
   Autocomplete,
-  Avatar,
   Breadcrumbs,
   Button,
   Checkbox,
