@@ -14,8 +14,12 @@ import {
   SegmentedControl as PrimerSegmentedControl,
   type SegmentedControlButtonProps as PrimerSegmentedControlButtonProps,
   type SegmentedControlIconButtonProps as PrimerSegmentedControlIconButtonProps,
+  UnderlineNav as PrimerUnderlineNav,
+  type UnderlineNavProps as PrimerUnderlineNavProps,
+  type UnderlineNavItemProps as PrimerUnderlineNavItemProps,
+  sx,
 } from '@primer/react'
-import React, {forwardRef, type PropsWithChildren} from 'react'
+import React, {type PropsWithChildren, forwardRef, type RefAttributes, type ForwardRefExoticComponent} from 'react'
 import type {
   BackgroundProps,
   BorderProps,
@@ -28,6 +32,7 @@ import type {
   SpaceProps,
   TypographyProps,
 } from 'styled-system'
+import styled from 'styled-components'
 
 type StyledProps = SxProp &
   SpaceProps &
@@ -90,7 +95,35 @@ const ToggleSwitch = forwardRef<HTMLButtonElement, ToggleSwitchProps>(function T
   return <Box as={PrimerToggleSwitch} ref={ref} {...props} />
 })
 
-export {SegmentedControl, StateLabel, SubNav, ToggleSwitch}
+type UnderlineNavProps = PrimerUnderlineNavProps & SxProp
+
+const UnderlineNavImpl = forwardRef<HTMLElement, UnderlineNavProps>(function UnderlineNav(props, ref) {
+  return <Box as={PrimerUnderlineNav} ref={ref} {...props} />
+})
+
+type UnderlineNavItemProps = PrimerUnderlineNavItemProps &
+  SxProp & {
+    /**
+     * ID attribute for the element
+     */
+    id?: string
+  }
+
+const UnderlineNavItem: ForwardRefExoticComponent<UnderlineNavItemProps & RefAttributes<HTMLElement>> = styled(
+  PrimerUnderlineNav.Item,
+).withConfig<UnderlineNavItemProps>({
+  shouldForwardProp: prop => prop !== 'sx',
+})`
+  ${sx}
+`
+
+const UnderlineNav: typeof UnderlineNavImpl & {
+  Item: typeof UnderlineNavItem
+} = Object.assign(UnderlineNavImpl, {
+  Item: UnderlineNavItem,
+})
+
+export {SegmentedControl, StateLabel, SubNav, ToggleSwitch, UnderlineNav}
 
 export {
   ActionList,
@@ -129,7 +162,6 @@ export {
   Token,
   Tooltip,
   Truncate,
-  UnderlineNav,
 
   // styled-components components or types
   Box,
