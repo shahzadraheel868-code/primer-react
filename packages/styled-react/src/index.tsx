@@ -2,7 +2,6 @@ import {
   type BetterSystemStyleObject,
   Box,
   type BoxProps,
-  type SxProp,
   StateLabel as PrimerStateLabel,
   type StateLabelProps as PrimerStateLabelProps,
   SubNav as PrimerSubNav,
@@ -15,7 +14,7 @@ import {
   type SegmentedControlButtonProps as PrimerSegmentedControlButtonProps,
   type SegmentedControlIconButtonProps as PrimerSegmentedControlIconButtonProps,
 } from '@primer/react'
-import React, {forwardRef, type PropsWithChildren} from 'react'
+import {forwardRef, type PropsWithChildren} from 'react'
 import type {
   BackgroundProps,
   BorderProps,
@@ -28,6 +27,7 @@ import type {
   SpaceProps,
   TypographyProps,
 } from 'styled-system'
+import type {SxProp} from './sx'
 
 type StyledProps = SxProp &
   SpaceProps &
@@ -90,6 +90,7 @@ const ToggleSwitch = forwardRef<HTMLButtonElement, ToggleSwitchProps>(function T
   return <Box as={PrimerToggleSwitch} ref={ref} {...props} />
 })
 
+export {Dialog, type DialogProps} from './components/Dialog'
 export {SegmentedControl, StateLabel, SubNav, ToggleSwitch}
 
 export {
@@ -104,7 +105,6 @@ export {
   CircleBadge,
   CounterLabel,
   Details,
-  Dialog,
   Flash,
   FormControl,
   Header,
